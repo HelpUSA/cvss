@@ -1,0 +1,181 @@
+{
+  "baseline": "d4c84ab5450db7792b6306796b14f32fccbd7631",
+  "range": [
+    0,
+    15
+  ],
+  "total": 85,
+  "method": "heuristic path and syntax scan; candidate flags only, no semantic validation",
+  "results": [
+    {
+      "path": "docs/00_Index.md",
+      "chars": 2408,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 27,
+      "local_md_links": 3,
+      "issues": [
+        {
+          "line": 47,
+          "target": "TEST_REPORT",
+          "type": "ambiguous",
+          "candidates": [
+            "docs/TEST_REPORT.md",
+            "docs/scientific-validation/archive/round2/TEST_REPORT.md"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/01_Project_Overview.md",
+      "chars": 1204,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 6,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/02_Architecture.md",
+      "chars": 1226,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 6,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/03_CVSS_Official_Core.md",
+      "chars": 960,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 3,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/04_Contextual_Engine.md",
+      "chars": 1100,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 2,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/05_Real_World_Wrapper.md",
+      "chars": 1560,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 4,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/06_Data_Model.md",
+      "chars": 1272,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 5,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/07_Testing_and_Validation.md",
+      "chars": 2841,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 4,
+      "local_md_links": 0,
+      "issues": [
+        {
+          "line": 49,
+          "target": "TEST_REPORT",
+          "type": "ambiguous",
+          "candidates": [
+            "docs/TEST_REPORT.md",
+            "docs/scientific-validation/archive/round2/TEST_REPORT.md"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/08_Dashboard_and_Exports.md",
+      "chars": 1144,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 6,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/09_Paper_or_Article.md",
+      "chars": 3629,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/10_Changelog.md",
+      "chars": 958,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 3,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/99_Obsidian_Conventions.md",
+      "chars": 1383,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 6,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "chars": 7176,
+      "frontmatter": false,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 6,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_CLAIM_GUARDRAILS_CVSS40.md",
+      "chars": 2077,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_COMMIT_CHECKLIST_CVSS40.md",
+      "chars": 3751,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    }
+  ]
+}
