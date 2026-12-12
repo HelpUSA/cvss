@@ -31,3 +31,6 @@ tags:
 - [ ] Verificar fonte primária, versão e dados brutos para cada gráfico; reproduzir apenas sob protocolo autorizado.
 - [ ] Definir por humanos a contribuição original e referências admissíveis.
 - [ ] Definir o que é evidência anterior versus pesquisa original do Book 3.
+
+## Revisão R02
+Ver [[12_Resultados_Limites_R02]] para denominadores, comparabilidade e resultados desfavoráveis das campanhas dirigidas e aleatorizadas.

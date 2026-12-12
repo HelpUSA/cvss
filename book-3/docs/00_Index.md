@@ -43,3 +43,5 @@ Abra `book-3/docs/` como vault independente no Obsidian. A versão administrativ
 
 ## Retomada autorizada
 Atividades não destrutivas seguem sem aprovação intermediária; pendências humanas concentradas no fim. [Rodada 02](../../docs/auditoria-20261212/06_Rodada_02.md).
+
+- [[12_Resultados_Limites_R02|Resultados históricos e limites — R02]]

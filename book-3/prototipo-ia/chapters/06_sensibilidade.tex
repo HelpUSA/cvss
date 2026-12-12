@@ -1,0 +1,28 @@
+\chapter{Ablação e sensibilidade da política}
+\section{O propósito da ablação}
+A análise de ablação remove ou modifica componentes de um modelo para compreender sua influência sobre o resultado. Em uma política de prioridade, a referência de comparação pode ser uma decisão observada ou outro estado nominal. Essa referência precisa ser explicitada, pois não é necessariamente uma verdade independente sobre o melhor tratamento.
+
+No conjunto de desenvolvimento do projeto, os relatórios de ablação incluem diferentes configurações sobre os mesmos 30 cenários. Os valores de coincidência com a disposição observada não podem ser interpretados como acurácia clínica, precisão preditiva ou superioridade de uma política em ambientes novos.
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule Baseline & Coincidências & Total\\\midrule
+B0 & 8 & 30\\
+B1 & 9 & 30\\
+B2 & 11 & 30\\
+B3 & 7 & 30\\\bottomrule
+\end{tabularx}
+\source{validation/article/r2\_ablation\_baselines.json; seleção parcial de baselines}
+As definições completas dos baselines e da referência observada devem ser consultadas antes de qualquer comparação substantiva. A tabela acima apresenta apenas quatro linhas do conjunto de resultados, e não um ranking de modelos.
+\section{Perturbações de parâmetros}
+O relatório de sensibilidade R2 descreve 166 combinações de grade, das quais 136 são perturbações estritas. Essas 136 avaliações foram realizadas sobre os mesmos 30 cenários; portanto, não constituem 136 observações independentes de uma população.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=6cm,ybar,bar width=20pt,ymin=0,ymax=65,ylabel={Perturbações},symbolic x coords={Inalteradas,Subiram,Desceram},xtick=data,nodes near coords,axis lines*=left,ymajorgrids,grid style={gray!20},tick label style={font=\small}]
+\addplot[fill=petrol,draw=none] coordinates {(Inalteradas,55) (Subiram,51) (Desceram,30)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\source{validation/article/r2\_priority\_sensitivity.json}
+O relatório indica 81 mudanças de categoria, equivalentes a aproximadamente 59,6 por cento das perturbações estritas. A magnitude absoluta foi zero em 55, um em 66, dois em 14 e três em uma perturbação. O resultado descreve sensibilidade dentro do domínio parametrizado, sem estimar a frequência dessas mudanças em produção.
+\section{Implicações para governança}
+Uma política sensível a parâmetros precisa de versionamento, justificativa de mudança e monitoramento. Se o mesmo vetor receber prioridades diferentes sob regras distintas, o histórico deve preservar o conjunto de regras aplicado em cada ocasião. A variabilidade contextual pode ser legítima, desde que não seja apresentada como alteração da especificação de severidade.

@@ -1,0 +1,32 @@
+\chapter{Da observação à evidência auditável}
+\section{Uma observação não é uma conclusão}
+O inventário de um ativo é uma descrição datada, não uma garantia de estado futuro. A coleta pode capturar uma porta em determinado instante e ainda assim deixar de observar rotas alternativas, mudanças de configuração ou sistemas intermediários. O objetivo de uma análise de evidências é explicitar a relação entre aquilo que foi observado e a decisão que se deseja sustentar.
+
+Uma alegação sobre exposição precisa especificar o ambiente, o instante, a fonte e as condições de coleta. Dados de inventário, configuração e descoberta de rede respondem a perguntas diferentes. A presença de um controle também não demonstra sua eficácia. Por exemplo, uma regra de firewall descrita em documentação não garante que o caminho de comunicação esteja bloqueado na configuração efetivamente aplicada. A ausência de uma observação tampouco equivale à observação da ausência.
+
+\section{Contrato mínimo para um registro}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Campo & Função na investigação\\\midrule
+Identificador & Vincular o registro ao ativo e à avaliação.\\
+Fonte & Identificar origem, método e versão.\\
+Instante & Delimitar validade temporal da observação.\\
+Observação & Representar o fato registrado sem confundi-lo com inferência.\\
+Limite & Informar cobertura, conflito ou lacuna.\\
+Decisão & Documentar consequência e autorização.\\\bottomrule
+\end{tabularx}
+\par\smallskip
+Este contrato é ilustrativo. A especificação real do projeto deve ser consultada antes de implementar ou declarar compatibilidade.
+\section{Ciclo de avaliação}
+\begin{center}
+\begin{tikzpicture}[node distance=4mm,every node/.style={font=\small\sffamily,align=center},b/.style={draw=petrol,fill=petrol!6,rounded corners,text width=9cm,minimum height=8mm},>=Stealth]
+\node[b] (a) {Coleta: origem, tempo e escopo};
+\node[b,below=of a] (b) {Normalização e identificação do ativo};
+\node[b,below=of b] (c) {Avaliação de qualidade, conflitos e lacunas};
+\node[b,below=of c] (d) {Candidato fundamentado ou abstenção};
+\node[b,below=of d,fill=tealbook!12] (e) {Registro auditável e revisão};
+\foreach \x/\y in {a/b,b/c,c/d,d/e}{\draw[->,thick,petrol] (\x)--(\y);}
+\end{tikzpicture}
+\end{center}
+\section{Aplicação controlada}
+Considere um serviço hipotético com acesso documentado como restrito. Antes de modificar uma métrica ambiental, seria necessário identificar as condições normativas da métrica e obter evidência pertinente à exploração da vulnerabilidade. Um rótulo genérico de segmentação não é suficiente. Quando os dados não resolvem a questão, a decisão prudente é registrar a lacuna e preservar o vetor de origem. Este exemplo não representa um incidente real nem um novo resultado experimental.
+\source{docs/ENVIRONMENTAL\_RULE\_CATALOG\_V1.md; core/ai\_evidence\_engine.py; figura ilustrativa}

@@ -1,0 +1,29 @@
+\chapter{Testes de mutação e limites da verificação}
+\section{O que uma campanha de mutações mede}
+Um verificador de registros precisa distinguir dados que respeitam o contrato de dados que violam suas regras. A avaliação por mutação altera registros de teste de forma controlada e mede a resposta do verificador. A unidade experimental é a alteração aplicada sob um protocolo, e não o número de vulnerabilidades corrigidas em produção.
+
+A taxa de rejeição depende dos operadores, dos registros de origem e das regras de aplicabilidade. Um teste dirigido pode ser eficaz para confirmar um conjunto de invariantes conhecidas, mas insuficiente para descobrir lacunas de um verificador. Por isso, um complemento aleatorizado pode revelar famílias de alterações não cobertas pela seleção inicial.
+
+\section{Comparação histórica}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule Campanha & Aplicáveis & Rejeitados & Aceitos\\\midrule
+R2 dirigida & 42 & 42 & 0\\
+R3 aleatorizada & 120 & 83 & 37\\
+R6 T3 replay & 120 & 120 & 0\\\bottomrule
+\end{tabularx}
+\source{validation/article/r2\_trace\_mutation\_testing.json; r3\_randomized\_mutation\_testing.json; manifesto R6-A1}
+As campanhas têm desenhos diferentes. R2 excluiu seis dos 48 casos planejados por inaplicabilidade. R3 usou 120 alterações aplicáveis. T3 reaplicou casos sob novo contrato, de modo que o resultado não constitui uma confirmação independente da distribuição de mutações.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=6cm,ybar,bar width=17pt,ymin=0,ymax=112,ylabel={Rejeição (\%)},symbolic x coords={R2,R3,T3},xtick=data,nodes near coords,axis lines*=left,ymajorgrids,grid style={gray!20}]
+\addplot[fill=tealbook,draw=none] coordinates {(R2,100) (R3,69.17) (T3,100)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\section{A falha como contribuição científica}
+A família F3 é um exemplo de por que resultados negativos merecem espaço no relato. No complemento R3, nenhuma das 16 injeções dessa família foi rejeitada. O manifesto R6-A1 registra rejeição das 16 em T3, depois da mudança de contrato. Isso documenta uma diferença observada sob protocolos específicos; não prova que a implementação rejeita todo conteúdo não autorizado.
+
+A ausência de rejeição nem sempre corresponde a uma exploração bem-sucedida. Para compreender o significado de uma alteração aceita, é necessário verificar se ela violou um requisito relevante, se o dado era consumido por outro componente e qual efeito a mudança teria sobre a decisão. A evidência estrutural e a consequência operacional são resultados distintos.
+
+\section{Critério de relato}
+Uma tabela de mutações precisa incluir casos não aplicáveis, famílias, versões do contrato e critério de atribuição. O resultado T4R de 75 rejeições atribuíveis em 90 alterações ilustra um endpoint diferente de simples rejeição. Evite agregar esses números em um indicador global de segurança.

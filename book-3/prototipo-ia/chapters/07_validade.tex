@@ -1,0 +1,31 @@
+\chapter{Validade, proveniência e reprodução}
+\section{Quatro perguntas para uma avaliação}
+A validade de construto examina se uma medida corresponde ao conceito que pretende representar. Um registro estruturalmente válido não mede necessariamente a qualidade da decisão de tratamento. A validade interna pergunta se o resultado pode ser atribuído ao mecanismo investigado, em vez de condições de seleção ou alterações simultâneas.
+
+A validade externa diz respeito à extensão em que observações podem ser transportadas para outros ambientes. A avaliação de advisories públicos não representa automaticamente redes empresariais, ambientes industriais ou configurações privadas. A validade de conclusão examina a relação entre desenho, dados, análise e inferência.
+
+\section{Escada de evidência}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Nível & Pergunta respondida\\\midrule
+Contrato & O registro satisfaz regras explícitas?\\
+Reprodução & As mesmas entradas e versão geram a mesma saída?\\
+Comparação & O resultado concorda com uma referência definida?\\
+Transferência & O comportamento se mantém no corpus externo escolhido?\\
+Impacto & Existe evidência de benefício operacional real?\\\bottomrule
+\end{tabularx}
+Esses níveis não são certificados automaticamente pelo nível anterior. Cada um exige medidas e condições próprias.
+
+\section{Conjuntos de desenvolvimento e confirmação}
+O acervo diferencia o Dataset B, utilizado para desenvolvimento, de conjuntos confirmatórios ainda selados. O pacote R6-A1 informa que a adjudicação humana não foi concluída. Também informa acesso histórico ao corpus T7. Essas condições coexistem: o fato de ter havido uma transferência externa não significa que todos os conjuntos confirmatórios foram abertos ou que houve acordo humano.
+
+Uma decisão de mudar o protocolo depois de conhecer resultados deve ser declarada e acompanhada da preservação da linha de base original. A nova execução pode ser útil, mas não deve ser descrita como se o protocolo atualizado tivesse sido fixado antes da observação.
+
+\section{Checklist de reprodução}
+\begin{itemize}
+\item Fixar versões de entrada, código, dependências e regras.
+\item Registrar identificadores, hashes e condições da execução.
+\item Preservar resultados positivos, negativos e não aplicáveis.
+\item Separar reexecução técnica de mudança de método.
+\item Indicar limites de acesso, licenças e estado de revisão.
+\end{itemize}
+\source{validation/article/r6\_a1\_final\_package/r6\_a1\_claim\_boundaries\_and\_limitations.md; r6\_a1\_protocol\_deviation\_log.md}
