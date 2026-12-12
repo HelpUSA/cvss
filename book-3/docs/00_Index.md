@@ -40,3 +40,6 @@ Abra `book-3/docs/` como vault independente no Obsidian. A versão administrativ
 - [[11_Matriz_Evidencias|Matriz de evidências]]
 - [Auditoria do acervo CVSS](../../docs/auditoria-20261212/00_Auditoria_Acervo.md)
 - [Amostra editorial assistida por IA, separada](../prototipo-ia/README.md)
+
+## Retomada autorizada
+Atividades não destrutivas seguem sem aprovação intermediária; pendências humanas concentradas no fim. [Rodada 02](../../docs/auditoria-20261212/06_Rodada_02.md).

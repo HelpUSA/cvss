@@ -44,7 +44,7 @@ related_files:
 ## Qualidade e operação
 
 - [[07_Testing_and_Validation|Testes e validação]]
-- [[TEST_REPORT|Relatório de testes]]
+- [[./TEST_REPORT|Relatório de testes]]
 - [[DEPLOYMENT_VERIFICATION|Deploy e verificação pública]]
 - [[99_Obsidian_Conventions|Convenções do vault]]
 - [[10_Changelog|Changelog]]

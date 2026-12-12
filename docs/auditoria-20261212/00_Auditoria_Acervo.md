@@ -42,3 +42,6 @@ Baseline: `d4c84ab5450db7792b6306796b14f32fccbd7631` (main). Árvore Git: `48f5e
 - [Book 3 (vault separado)](../../book-3/docs/00_Index.md)
 
 A fonte de estado operacional original permanece [[CURRENT_PHASE_STATUS]]; esta auditoria não a substitui. Navegação geral: [[00_Index]].
+
+## Rodada 02
+- [[auditoria-20261212/06_Rodada_02|Correções e auditoria incremental]]

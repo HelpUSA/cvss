@@ -46,7 +46,7 @@ Autenticação, isolamento organizacional, importações, fila, watcher, decisõ
 
 ## Notas relacionadas
 
-[[00_Index]] · [[TEST_REPORT]] · [[CURRENT_PHASE_STATUS]] · [[DEPLOYMENT_VERIFICATION]]
+[[00_Index]] · [[./TEST_REPORT]] · [[CURRENT_PHASE_STATUS]] · [[DEPLOYMENT_VERIFICATION]]
 
 <!-- verified-validation-2026-07-14:start -->
 ## Validation snapshot — 2026-07-14
