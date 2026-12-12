@@ -3,6 +3,7 @@
 Um vetor descreve condições de exploração e consequências técnicas. Não é um modelo completo de perdas econômicas, uma previsão de incidentes nem uma ordem de atendimento. Uma análise que publica apenas a nota perde informação: duas vulnerabilidades podem ter a mesma severidade numérica e condições de exploração bastante distintas. A decisão de tratamento exige preservar essas diferenças.
 
 A especificação FIRST organiza CVSS 4.0 em quatro grupos. O grupo Base caracteriza a vulnerabilidade; Threat registra maturidade de exploração; Environmental adapta a avaliação ao ambiente; Supplemental fornece atributos adicionais que não alteram o cálculo. A nomenclatura identifica os grupos considerados: CVSS-B, CVSS-BT, CVSS-BE e CVSS-BTE. A documentação normativa deve ser consultada antes de qualquer regra local de tradução desses grupos.
+\par\medskip
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule Grupo & Questão respondida\\\midrule
 Base & Quais são as condições e os impactos técnicos intrínsecos?\\
@@ -10,6 +11,7 @@ Threat & Qual maturidade de exploração é informada?\\
 Environmental & Quais características do ambiente justificam adaptação?\\
 Supplemental & Quais informações adicionais são úteis ao consumidor?\\\bottomrule
 \end{tabularx}
+\par\medskip
 \par\smallskip
 \begin{center}
 \begin{tikzpicture}[every node/.style={font=\small\sffamily,align=center},box/.style={rounded corners=3pt,minimum height=10mm,text width=3cm,draw=petrol},>=Stealth]
@@ -27,6 +29,7 @@ Supplemental & Quais informações adicionais são úteis ao consumidor?\\\botto
 A linha tracejada representa informação complementar, não contribuição numérica ao escore. Fonte normativa: \href{https://www.first.org/cvss/v4.0/specification-document}{FIRST CVSS 4.0}.
 \section{Interpretação de métricas}
 As métricas de explorabilidade não devem ser confundidas entre si. A proximidade lógica necessária para um ataque, a presença de condições adicionais, os privilégios requeridos e a participação de um usuário são questões diferentes. Também é preciso separar consequências sobre o sistema vulnerável de efeitos sobre sistemas subsequentes.
+\par\medskip
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule Identificadores & Dimensão\\\midrule
 AV, AC, AT & Vetor, complexidade e requisitos de ataque\\
@@ -37,6 +40,7 @@ E & Maturidade de exploração\\
 CR, IR, AR & Requisitos de segurança do ambiente\\
 M* & Métricas Base modificadas, quando justificadas\\\bottomrule
 \end{tabularx}
+\par\medskip
 \section{Exercício de interpretação}
 Considere dois serviços hipotéticos. O primeiro está exposto externamente e o segundo é acessível apenas dentro de um ambiente restrito. Ambos usam a mesma versão de um componente vulnerável. Não é suficiente rebaixar a métrica AV do vetor original do segundo serviço: é necessário conhecer as condições normativas de exploração e reunir evidência pertinente para uma avaliação ambiental. Uma rede interna roteável, por si só, não equivale ao requisito de adjacência.
 
@@ -66,6 +70,7 @@ Considere dois achados fictícios: A com severidade 9,8 e probabilidade EPSS de 
 Uma equipe pode ter uma janela de manutenção, capacidade limitada e serviços com dependências críticas. Uma correção de alto impacto pode exigir teste de compatibilidade, comunicação aos usuários e plano de recuperação. A decisão deve levar em conta exposição, evidência de exploração, criticidade do ativo, restrições de mudança e alternativas temporárias.
 
 Um processo de gestão de correções precisa evitar dois extremos: executar toda correção imediatamente, independentemente da consequência operacional, ou adiar indefinidamente por conveniência. A orientação de gestão de patches do NIST favorece uma estratégia conjunta de segurança, tecnologia e responsáveis pelo negócio.
+\par\medskip
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule Sinal & Limite interpretativo\\\midrule
 CVSS & Severidade técnica; não é probabilidade de incidente.\\
@@ -74,6 +79,7 @@ Inventário & Estado observado de ativos; exige atualização.\\
 Exposição & Alcance de uma condição técnica; não prova exploração.\\
 Política & Disposição organizacional; não altera o padrão FIRST.\\\bottomrule
 \end{tabularx}
+\par\medskip
 \section{Um exemplo de fila de atendimento}
 Imagine três serviços de laboratório, com uma única janela de manutenção disponível. Um serviço de autenticação apresenta vulnerabilidade tecnicamente grave; um serviço de relatórios possui evidência de exploração atual, mas já está temporariamente isolado; um serviço interno legado exige substituição do componente e não pode ser atualizado imediatamente. O objetivo do exercício não é escolher uma ordem universal. É exigir que cada decisão indique evidência, impacto da mudança, alternativa, responsável e prazo.
 
@@ -103,6 +109,7 @@ A representação de topologia permite formular questões verificáveis: a orige
 Configuração de rede pode mudar rapidamente, enquanto informações de propriedade e requisitos de segurança podem mudar em outro ritmo. O catálogo do projeto define limites de idade diferentes para evidências dinâmicas e estáticas. Esses limites são regras locais da implementação, não valores universais impostos pela FIRST.
 
 É preciso controlar relógios e origem temporal. Um dado importado hoje pode ter sido observado há semanas. A data de importação não deve substituir a data de coleta. Quando a fonte não contém um instante confiável, o consumidor deve sinalizar incerteza.
+\par\medskip
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule Problema & Consequência na avaliação\\\midrule
 Inventário antigo & Ativos ou versões podem ter mudado.\\
@@ -111,6 +118,7 @@ Conflito de fontes & A hipótese deve permanecer em revisão.\\
 Relação sem semântica & A aresta não fundamenta alcance.\\
 Fonte sem data & Não é possível provar atualidade.\\\bottomrule
 \end{tabularx}
+\par\medskip
 \section{Caso didático: controle planejado}
 Uma equipe registra uma mudança de segmentação como aprovada para a próxima semana. A existência do chamado não demonstra que o controle está ativo. O sistema pode guardar o estado planejado e calcular cenários hipotéticos em uma área de simulação, sem promovê-los ao estado observado. Após a implantação, devem ser reunidos registros de verificação e vinculados ao ativo.
 
@@ -122,6 +130,7 @@ Este tratamento reduz a possibilidade de transformar uma intenção administrati
 Um formato de dados permissivo facilita a evolução de integrações, mas pode aceitar campos que não foram considerados pelos validadores existentes. Um contrato fechado declara quais objetos, tipos e valores são admitidos. A rejeição de um campo desconhecido pode proteger uma fronteira de integração, mas também introduz incompatibilidade com produtores antigos.
 
 O módulo de validação R6 mantém versões distintas de contrato. O v1 histórico é mais aberto, enquanto o v2 declara especificações de objetos e categorias de erro. A avaliação de compatibilidade deve testar tanto a preservação de registros legítimos quanto a recusa de alterações incompatíveis.
+\par\medskip
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule Aspecto & Pergunta de teste\\\midrule
 Tipo & O valor possui o tipo exigido?\\
@@ -130,6 +139,7 @@ Presença & Campos necessários estão presentes?\\
 Objeto & Subobjetos não autorizados são rejeitados?\\
 Versão & O produtor e o consumidor acordam sobre o contrato?\\\bottomrule
 \end{tabularx}
+\par\medskip
 \section{Compatibilidade não é ausência de erro}
 No T2R, o manifesto registra 30 de 30 registros históricos inválidos sob v2: 12 por tipo e 18 por enumeração. Esse resultado revela incompatibilidade entre versões, não que os 30 registros antigos fossem necessariamente inválidos sob seu contrato original. Uma migração precisa produzir registros canônicos com procedência, sem reescrever os dados históricos como se sempre tivessem seguido a versão nova.
 \begin{center}
@@ -167,11 +177,13 @@ O módulo R6 de governança define estados, papéis e transições permitidas. P
 O manifesto R6-A1 registra a preservação da fórmula nominal em T5-R, com oito fixtures aprovados. A versão T5 original registrou sete de oito, com o desvio metodológico explicitado. É necessário conservar ambos os resultados: corrigir uma condição de teste depois de observá-la não torna a primeira execução inexistente.
 
 T6 registrou quatro casos, dos quais dois puderam ser representados normativamente e dois exigiram evidência adicional. Essa divisão é útil para explicar que nem toda preferência organizacional pode ser expressa por uma modificação de métrica CVSS.
+\par\medskip
 \begin{tabularx}{\linewidth}{@{}Xrr@{}}
 \toprule Ensaio & Casos & Aprovados\\\midrule
 T5 histórico & 8 & 7\\
 T5-R & 8 & 8\\\bottomrule
 \end{tabularx}
+\par\medskip
 \source{manifesto R6-A1; resumo de desvios metodológicos}
 \section{Modelo de revisão}
 Uma decisão de exceção deve ser analisada quanto à legitimidade de seu responsável, justificativa, escopo e expiração. Um relatório de auditoria precisa preservar tanto a decisão recusada quanto a aprovada. Se a exceção for temporária, a revisão posterior não deve depender da memória do analista. A organização deve definir o mecanismo de vencimento e verificar se a condição que justificou o tratamento permanece válida.
@@ -200,6 +212,7 @@ Uma ferramenta que consulta dados e propõe ações opera sobre fronteiras de co
 
 O mesmo princípio vale para acesso a segredos, envio de dados e alterações de infraestrutura. O modelo não deve ser o único controle que decide se sua própria ação é permitida. O sistema precisa de autorização externa, limites de capacidade, registros e mecanismos para interromper operações fora do escopo.
 \section{Critérios de avaliação}
+\par\medskip
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule Dimensão & Evidência necessária\\\midrule
 Disponibilidade & Teste do fluxo sem provedor de modelo.\\
@@ -208,6 +221,7 @@ Privacidade & Escopo de dados e destino da exportação.\\
 Revisão & Rastreabilidade de sugestões e decisões.\\
 Degradação & Comportamento explícito quando serviço falha.\\\bottomrule
 \end{tabularx}
+\par\medskip
 A arquitetura de assistência opcional fornece uma hipótese de design que pode orientar testes, não uma comprovação geral de proteção. A avaliação deve distinguir modos propostos e modos implementados.
 \source{\path{docs/OPTIONAL_AI_AUGMENTATION_ARCHITECTURE.md}; \path{core/ai_assurance/validation_firewall.py}}
 
@@ -216,6 +230,7 @@ A arquitetura de assistência opcional fornece uma hipótese de design que pode 
 Uma mudança de protocolo anterior à coleta não tem a mesma natureza que uma mudança introduzida depois de uma falha observada. A pesquisa precisa explicitar esse momento para permitir interpretação adequada. Preservar resultados originais impede que o leitor confunda uma sequência de diagnósticos com uma confirmação planejada de antemão.
 
 O acervo R6-A1 registra cinco desvios. Quatro foram classificados como posteriores a resultados e um como anterior. Essa classificação é importante para uma leitura crítica do pacote, mas não representa, isoladamente, julgamento sobre a validade de todo o estudo.
+\par\medskip
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule Desvio & Motivo documentado\\\midrule
 001 & Refinamento de taxonomia após rejeições T2.\\
@@ -224,6 +239,7 @@ O acervo R6-A1 registra cinco desvios. Quatro foram classificados como posterior
 004 & Clarificação de endpoint antes de observar saída.\\
 005 & Separação de vetores calculáveis e rejeições sintáticas.\\\bottomrule
 \end{tabularx}
+\par\medskip
 \source{\path{validation/article/r6_a1_final_package/r6_a1_protocol_deviations_summary.md}}
 \section{Matriz de alegações}
 Para cada afirmação científica, é útil vincular a versão de protocolo, o resultado e a unidade de análise. Uma sentença de concordância numérica não deve ser sustentada apenas por um teste de validação de sintaxe. Uma afirmação sobre transferência para outros ambientes não pode usar, como única evidência, dados escolhidos para desenvolvimento. Uma afirmação sobre qualidade de decisão humana requer evidência de revisão ou estudo humano apropriado.
@@ -235,6 +251,7 @@ Leia um relatório de teste e identifique o denominador de cada percentual. Dete
 \chapter{Laboratório de aplicação: casos e decisões}
 \section{Caso A: ativo sem evidência atual}
 Uma organização fictícia possui um servidor de aplicações e um registro de inventário antigo. O fornecedor publica um vetor Base, mas não há observações suficientes para afirmar que o ambiente reduz uma condição de ataque. A decisão de avaliação é preservar a origem e solicitar evidência. O atendimento operacional pode ser acelerado por uma política de precaução, sem alterar o vetor técnico.
+\par\medskip
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule Item & Registro esperado\\\midrule
 Entrada & Vetor fornecido e identificador do ativo.\\
@@ -242,6 +259,7 @@ Lacuna & Atualidade e alcance não demonstrados.\\
 Ação & Solicitar evidência e registrar incerteza.\\
 Saída & Cálculo de origem preservado; prioridade separada.\\\bottomrule
 \end{tabularx}
+\par\medskip
 \section{Caso B: controle em mudança}
 O serviço fictício recebe proteção adicional durante uma janela de manutenção. Antes de avaliar seu efeito sobre uma métrica, é necessário confirmar instalação e eficácia relevante. Uma simulação de situação futura deve ser rotulada como hipótese. Caso a mudança seja revertida, o histórico precisa permitir reconstruir as duas condições.
 
