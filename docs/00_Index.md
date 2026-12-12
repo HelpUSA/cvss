@@ -1,6 +1,6 @@
 ---
 status: active
-last_updated: 2026-07-14
+last_updated: 2026-12-12
 owner: "Wagner / CVSS project"
 tags:
   - cvss
@@ -72,3 +72,8 @@ related_files:
 - [Machine-readable audit](../validation/article/phase11_blinding_audit.json)
 - [Answer-key commitment](../article/expert_review/adjudication_answer_key.commitment.json)
 <!-- END CVSS40_PHASE11_BLINDING_AUDIT_INDEX_20260713 -->
+
+## Auditoria do acervo e Book 3
+
+- [[auditoria-20261212/00_Auditoria_Acervo|Auditoria de inventário e retenção — 12/12/2026]]
+- [Book 3 — vault independente](../book-3/docs/00_Index.md)
