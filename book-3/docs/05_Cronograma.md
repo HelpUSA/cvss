@@ -13,7 +13,7 @@ aliases:
 
 # Cronograma e gates
 
-[[book-03/00_Index|Índice Book 3]]
+[[00_Index|Índice Book 3]]
 
 ## Alternativas
 2027: hipótese de publicação até 31/12/2026, cerca de 19 dias desde 12/12; inscrições esperadas no início de 2027. Risco alto; sem atropelar autoria ou revisão.

@@ -13,7 +13,7 @@ aliases:
 
 # Decisões e pendências
 
-[[book-03/00_Index|Índice Book 3]]
+[[00_Index|Índice Book 3]]
 
 | ID | Registro | Estado |
 | --- | --- | --- |

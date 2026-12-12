@@ -13,7 +13,7 @@ aliases:
 
 # Escopo e estratégia
 
-[[book-03/00_Index|Índice Book 3]]
+[[00_Index|Índice Book 3]]
 
 ## Objetivos
 Nova obra em português, contribuição científica própria, qualidade editorial e impacto; fortalecer pesquisa independente e mercado brasileiro. Não mera tradução, adaptação superficial ou reedição do Book 2. Possível edição internacional futura, fora do escopo atual.

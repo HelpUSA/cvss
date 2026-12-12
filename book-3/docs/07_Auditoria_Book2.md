@@ -13,7 +13,7 @@ aliases:
 
 # Auditoria de proveniência do Book 2
 
-[[book-03/00_Index|Índice Book 3]]
+[[00_Index|Índice Book 3]]
 
 ## Estado
 Não iniciada. A branch e o commit canônicos do Book 2 devem ser identificados antes da auditoria; não presumir que main contém a edição comercial.

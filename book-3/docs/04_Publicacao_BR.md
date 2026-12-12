@@ -13,7 +13,7 @@ aliases:
 
 # Publicação brasileira
 
-[[book-03/00_Index|Índice Book 3]]
+[[00_Index|Índice Book 3]]
 
 ## Modelo proposto
 Autor independente; responsável editorial MEI brasileiro se legalmente elegível, alternativa CPF. Não usar HelpUS LLC como responsável editorial desta edição. Confirmar CNAE 5811-5/00 (edição de livros), enquadramento e compatibilidade societária com contador. Não guardar documentos fiscais neste repositório.

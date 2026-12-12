@@ -13,7 +13,7 @@ aliases:
 
 # Política de autoria e proveniência
 
-[[book-03/00_Index|Índice Book 3]]
+[[00_Index|Índice Book 3]]
 
 > [!warning]
 > Não ocultar, apagar histórico, humanizar texto gerado ou usar detectores como prova de autoria.
@@ -23,4 +23,4 @@ Até esclarecimento da CBL, IA limitada à documentação administrativa segrega
 Manter versões, fontes primárias, registros de experimentos, contribuições humanas, licenças, datas, hashes e decisões de inclusão. Preservar histórico anterior. Dados privados ficam fora do repositório público.
 ## Gate
 Sem resposta suficiente sobre limites autorais, não afirmar conformidade ou submeter. Se uma atividade anterior for incompatível, excluir o ativo de forma transparente ou não concorrer; reescrita não apaga a origem.
-Ver [[book-03/07_Auditoria_Book2]].
+Ver [[07_Auditoria_Book2]].

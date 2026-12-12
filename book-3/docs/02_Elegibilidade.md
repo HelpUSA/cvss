@@ -13,7 +13,7 @@ aliases:
 
 # Regulamento e consulta CBL
 
-[[book-03/00_Index|Índice Book 3]]
+[[00_Index|Índice Book 3]]
 
 ## Referências oficiais a verificar
 - [Jabuti Acadêmico](https://www.premiojabuti.com.br/academico/)
