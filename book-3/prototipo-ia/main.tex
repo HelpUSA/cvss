@@ -1,4 +1,4 @@
-\documentclass[11pt,openany]{book}
+\documentclass[11pt,openany,oneside]{book}
 \usepackage[paperwidth=170mm,paperheight=240mm,inner=22mm,outer=18mm,top=20mm,bottom=22mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -12,8 +12,8 @@
 \usepackage[colorlinks=true,linkcolor=petrol,urlcolor=tealbook]{hyperref}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[LE,RO]{\small\textcolor{petrol}{BOOK 3 / PROTÓTIPO IA}}
-\fancyfoot[LE,RO]{\thepage}
+\fancyhead[R]{\small\textcolor{petrol}{BOOK 3 / PROTÓTIPO IA}}
+\fancyfoot[R]{\thepage}
 \setlength{\headheight}{14pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
@@ -50,7 +50,7 @@ Um escore de severidade caracteriza uma vulnerabilidade sob um conjunto declarad
 No projeto CVSS, o módulo \texttt{core/cvss40.py} usa o pacote \texttt{cvss} 3.6 da Red Hat e aplica validação, nomenclatura e fusão protegida de candidatos. A origem dos dados e o vetor devem permanecer identificáveis. O motor contextual não é uma redefinição da especificação FIRST.
 \section{Contrato de camadas}
 \begin{center}
-\begin{tikzpicture}[node distance=5mm, every node/.style={font=\small\sffamily,align=center}, block/.style={draw=petrol,rounded corners=3pt,fill=petrol!7,text width=9cm,minimum height=10mm}, >=Stealth]
+\begin{tikzpicture}[node distance=3mm, every node/.style={font=\small\sffamily,align=center}, block/.style={draw=petrol,rounded corners=3pt,fill=petrol!7,text width=9cm,minimum height=7mm}, >=Stealth]
 \node[block] (s) {1 / Vetor e avaliação de origem};
 \node[block,below=of s] (e) {2 / Evidências locais e normalização};
 \node[block,below=of e] (c) {3 / Candidatos ambientais e de ameaça};
