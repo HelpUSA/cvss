@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[brazil]{babel}
-\usepackage{lmodern, microtype,booktabs,tabularx,graphicx,xcolor,tikz,pgfplots,fancyhdr}
+\usepackage{lmodern, microtype,booktabs,tabularx,graphicx,xcolor,tikz,pgfplots,fancyhdr,titlesec}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{positioning,arrows.meta}
 \definecolor{petrol}{HTML}{123A4A}
@@ -15,6 +15,8 @@
 \fancyhead[R]{\small\textcolor{petrol}{BOOK 3 / PROTÓTIPO IA}}
 \fancyfoot[R]{\thepage}
 \setlength{\headheight}{14pt}
+\titlespacing*{\chapter}{0pt}{12pt}{18pt}
+\titleformat{\chapter}[display]{\normalfont\sffamily\bfseries\Large\color{petrol}}{\chaptertitlename\ \thechapter}{6pt}{\huge}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \setlength{\emergencystretch}{3em}
@@ -42,7 +44,7 @@
 \frontmatter
 \chapter*{Nota de uso}
 Este protótipo testa linguagem visual e apresenta exemplos de organização dos resultados já registrados no acervo. Não é uma edição publicável, não é a obra humana pretendida para o Jabuti e não deve ser copiado para ela. O título é demonstrativo.
-O baseline examinado é \texttt{d4c84ab5450db7792b6306796b14f32fccbd7631}. O Book 2 comercial não foi localizado. Resultados citados são históricos, não novos experimentos. A leitura integral do acervo e a auditoria de direitos e autoria permanecem pendentes.
+O baseline examinado é \path{d4c84ab5450db7792b6306796b14f32fccbd7631}. O Book 2 comercial não foi localizado. Resultados citados são históricos, não novos experimentos. A leitura integral do acervo e a auditoria de direitos e autoria permanecem pendentes.
 \tableofcontents
 \mainmatter
 \chapter{Severidade, exposição e decisão}
