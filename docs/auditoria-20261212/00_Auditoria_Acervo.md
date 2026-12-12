@@ -45,3 +45,6 @@ A fonte de estado operacional original permanece [[CURRENT_PHASE_STATUS]]; esta 
 
 ## Rodada 02
 - [[auditoria-20261212/06_Rodada_02|Correções e auditoria incremental]]
+
+## Rodada 03
+- [[auditoria-20261212/07_Rodada_03|Auditoria documental incremental — lote 02]]

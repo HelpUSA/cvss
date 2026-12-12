@@ -1,0 +1,139 @@
+{
+  "baseline": "d4c84ab5450db7792b6306796b14f32fccbd7631",
+  "range": [
+    15,
+    27
+  ],
+  "total": 85,
+  "stats": {
+    "scanned": 12,
+    "failed": 0,
+    "h1_flags": 2,
+    "frontmatter_flags": 1,
+    "encoding_flags": 0,
+    "link_candidates": 0
+  },
+  "method": "heuristic structural review, candidates only",
+  "results": [
+    {
+      "path": "docs/ARTICLE_CVSS40_AI_WATCHER_STRATEGY.md",
+      "chars": 3271,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_CVSS40_CONTRIBUTION_MAP.md",
+      "chars": 3153,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_DATASET_PROVENANCE_CVSS40.md",
+      "chars": 3225,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_DATASET_SCHEMA.md",
+      "chars": 4827,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_EVALUATION_RESULTS_CVSS40.md",
+      "chars": 8234,
+      "frontmatter": true,
+      "h1": 5,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_EXPERIMENT_DESIGN_CVSS40.md",
+      "chars": 2114,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_IEEE_LATEX_COMPILE_REPORT_CVSS40.md",
+      "chars": 1071,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_IEEE_LATEX_READINESS_CVSS40.md",
+      "chars": 866,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_IEEE_SKELETON_CVSS40_AI_WATCHER.md",
+      "chars": 2798,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_LANGUAGE_AUDIT.md",
+      "chars": 4337,
+      "frontmatter": false,
+      "h1": 0,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_PHASE10_ACADEMIC_EXPANSION_CVSS40.md",
+      "chars": 1386,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    },
+    {
+      "path": "docs/ARTICLE_PHASE11_BLINDING_AUDIT_CVSS40.md",
+      "chars": 955,
+      "frontmatter": true,
+      "h1": 1,
+      "mojibake_lines": 0,
+      "wikilinks": 0,
+      "local_md_links": 0,
+      "issues": []
+    }
+  ]
+}
