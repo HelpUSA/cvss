@@ -1,0 +1,263 @@
+\chapter{CVSS 4.0: metrologia da severidade}
+\section{O que é medido}
+Um vetor descreve condições de exploração e consequências técnicas. Não é um modelo completo de perdas econômicas, uma previsão de incidentes nem uma ordem de atendimento. Uma análise que publica apenas a nota perde informação: duas vulnerabilidades podem ter a mesma severidade numérica e condições de exploração bastante distintas. A decisão de tratamento exige preservar essas diferenças.
+
+A especificação FIRST organiza CVSS 4.0 em quatro grupos. O grupo Base caracteriza a vulnerabilidade; Threat registra maturidade de exploração; Environmental adapta a avaliação ao ambiente; Supplemental fornece atributos adicionais que não alteram o cálculo. A nomenclatura identifica os grupos considerados: CVSS-B, CVSS-BT, CVSS-BE e CVSS-BTE. A documentação normativa deve ser consultada antes de qualquer regra local de tradução desses grupos.
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Grupo & Questão respondida\\\midrule
+Base & Quais são as condições e os impactos técnicos intrínsecos?\\
+Threat & Qual maturidade de exploração é informada?\\
+Environmental & Quais características do ambiente justificam adaptação?\\
+Supplemental & Quais informações adicionais são úteis ao consumidor?\\\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small\sffamily,align=center},box/.style={rounded corners=3pt,minimum height=10mm,text width=3cm,draw=petrol},>=Stealth]
+\node[box,fill=petrol!8] (b) at (-2,1.5) {Base};
+\node[box,fill=tealbook!10] (t) at (2,1.5) {Threat};
+\node[box,fill=tealbook!10] (e) at (-2,0) {Environmental};
+\node[box,fill=amberbook!10] (s) at (2,0) {Supplemental};
+\node[box,fill=petrol!15,text width=5cm] (c) at (0,-2) {Vetor e cálculo normativo};
+\draw[->,petrol,thick] (b.west)--++(-.4,0)|-(c.west);
+\draw[->,petrol,thick] (t.east)--++(.4,0)|-(c.east);
+\draw[->,petrol,thick] (e.south)--(c.north west);
+\draw[dashed,amberbook,thick] (s.south)--(c.north east);
+\end{tikzpicture}
+\end{center}
+A linha tracejada representa informação complementar, não contribuição numérica ao escore. Fonte normativa: \href{https://www.first.org/cvss/v4.0/specification-document}{FIRST CVSS 4.0}.
+\section{Interpretação de métricas}
+As métricas de explorabilidade não devem ser confundidas entre si. A proximidade lógica necessária para um ataque, a presença de condições adicionais, os privilégios requeridos e a participação de um usuário são questões diferentes. Também é preciso separar consequências sobre o sistema vulnerável de efeitos sobre sistemas subsequentes.
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Identificadores & Dimensão\\\midrule
+AV, AC, AT & Vetor, complexidade e requisitos de ataque\\
+PR, UI & Privilégios e interação do usuário\\
+VC, VI, VA & Impactos no sistema vulnerável\\
+SC, SI, SA & Impactos em sistemas subsequentes\\
+E & Maturidade de exploração\\
+CR, IR, AR & Requisitos de segurança do ambiente\\
+M* & Métricas Base modificadas, quando justificadas\\\bottomrule
+\end{tabularx}
+\section{Exercício de interpretação}
+Considere dois serviços hipotéticos. O primeiro está exposto externamente e o segundo é acessível apenas dentro de um ambiente restrito. Ambos usam a mesma versão de um componente vulnerável. Não é suficiente rebaixar a métrica AV do vetor original do segundo serviço: é necessário conhecer as condições normativas de exploração e reunir evidência pertinente para uma avaliação ambiental. Uma rede interna roteável, por si só, não equivale ao requisito de adjacência.
+
+Um relatório deve preservar o vetor fornecido, os candidatos ambientais, a fonte das observações, a versão do cálculo e a decisão de tratamento. Sem evidência suficiente, não se deve substituir um campo por uma suposição favorável.
+\section{Contrato computacional}
+O módulo \path{core/cvss40.py} importa o pacote \texttt{cvss}, valida nomes e valores, constrói vetores e permite candidatos de Threat e Environmental sem alterar métricas Base. O código inclui ajuste de arredondamento para alinhamento à referência FIRST. Isso caracteriza uma camada de integração com dependência externa, não um calculador independente sem bibliotecas.
+
+Uma interface auditável precisa distinguir validação sintática, cálculo numérico e integração de contexto. Um vetor recusado pela gramática não é uma avaliação de severidade zero. A falha deve ser comunicada como erro de entrada, preservando o material necessário à investigação.
+\source{\path{core/cvss40.py}; \path{requirements.lock}; especificação FIRST}
+
+\chapter{Sinais complementares e prioridade operacional}
+\section{Probabilidade não é severidade}
+O EPSS estima a probabilidade de exploração observada de um CVE em uma janela de trinta dias. A estimativa é temporal e depende dos dados e do modelo disponíveis. Não é a probabilidade de comprometimento de um ativo específico, nem uma quantificação de dano. O CVSS e o EPSS respondem a perguntas complementares. A origem e a data de cada sinal devem ser registradas separadamente.
+
+Considere dois achados fictícios: A com severidade 9,8 e probabilidade EPSS de 0,02, B com severidade 7,5 e probabilidade 0,65. Os números são exclusivamente didáticos; nenhum deles corresponde a um CVE observado. Uma política que ordena por severidade escolhe A primeiro. Uma que ordena por probabilidade escolhe B. Nenhuma das ordenações identifica, isoladamente, a melhor sequência de remediação para a organização.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=7cm,xmin=0,xmax=10.5,ymin=0,ymax=1,xlabel={Severidade CVSS},ylabel={Probabilidade EPSS},grid=major,grid style={gray!20},axis lines*=left]
+\addplot[only marks,mark=*,mark size=4pt,tealbook] coordinates {(9.8,.02) (7.5,.65)};
+\node[anchor=south east,font=\small] at (axis cs:9.8,.02) {A};
+\node[anchor=south east,font=\small] at (axis cs:7.5,.65) {B};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textit{Exemplo hipotético, sem valor de validação.} Referência: \href{https://www.first.org/epss/}{FIRST EPSS}.
+\section{Decidir sob restrições}
+Uma equipe pode ter uma janela de manutenção, capacidade limitada e serviços com dependências críticas. Uma correção de alto impacto pode exigir teste de compatibilidade, comunicação aos usuários e plano de recuperação. A decisão deve levar em conta exposição, evidência de exploração, criticidade do ativo, restrições de mudança e alternativas temporárias.
+
+Um processo de gestão de correções precisa evitar dois extremos: executar toda correção imediatamente, independentemente da consequência operacional, ou adiar indefinidamente por conveniência. A orientação de gestão de patches do NIST favorece uma estratégia conjunta de segurança, tecnologia e responsáveis pelo negócio.
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Sinal & Limite interpretativo\\\midrule
+CVSS & Severidade técnica; não é probabilidade de incidente.\\
+EPSS & Probabilidade estimada de exploração de CVE; não é perda local.\\
+Inventário & Estado observado de ativos; exige atualização.\\
+Exposição & Alcance de uma condição técnica; não prova exploração.\\
+Política & Disposição organizacional; não altera o padrão FIRST.\\\bottomrule
+\end{tabularx}
+\section{Um exemplo de fila de atendimento}
+Imagine três serviços de laboratório, com uma única janela de manutenção disponível. Um serviço de autenticação apresenta vulnerabilidade tecnicamente grave; um serviço de relatórios possui evidência de exploração atual, mas já está temporariamente isolado; um serviço interno legado exige substituição do componente e não pode ser atualizado imediatamente. O objetivo do exercício não é escolher uma ordem universal. É exigir que cada decisão indique evidência, impacto da mudança, alternativa, responsável e prazo.
+
+Uma boa fila não se reduz a uma coluna numérica. Deve permitir reavaliação quando um controle falha, a exploração muda ou o proprietário do serviço apresenta informação nova. O escore técnico permanece como registro distinto da política de atendimento.
+\par\smallskip
+Referência: \href{https://csrc.nist.gov/pubs/sp/800/40/r4/final}{NIST SP 800-40 Rev. 4}.
+
+\chapter{Topologia, inventário e qualidade temporal}
+\section{Representação de relações}
+Um grafo de infraestrutura pode representar serviços e componentes como vértices, com relações de comunicação, hospedagem ou dependência como arestas. É importante não misturar essas relações: um banco de dados hospedado no mesmo servidor de uma aplicação não é necessariamente acessível por todas as identidades que usam a aplicação. Um caminho lógico no grafo não constitui prova de conectividade efetiva.
+
+A representação de topologia permite formular questões verificáveis: a origem pode alcançar o destino, sob quais condições, com quais identidades e em qual instante? Evidência de configuração, de descoberta e de comportamento observado deve ser registrada com escopo e limites.
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small\sffamily,align=center},box/.style={draw=petrol,rounded corners=3pt,fill=petrol!7,text width=2.7cm,minimum height=10mm},>=Stealth]
+\node[box] (u) at (-4,1.5) {Usuário};
+\node[box,fill=tealbook!10] (a) at (0,1.5) {Aplicação};
+\node[box] (d) at (4,1.5) {Dados};
+\node[box,fill=amberbook!10] (m) at (0,-.5) {Administração};
+\draw[->,thick,petrol] (u)--(a);
+\draw[->,thick,petrol] (a)--(d);
+\draw[->,dashed,amberbook] (m)--(a);
+\draw[->,dashed,amberbook] (m.east)-|(d.south);
+\end{tikzpicture}
+\end{center}
+\textit{Topologia fictícia. Arestas representam relações a investigar, não resultados de varredura.}
+\section{Dados dinâmicos e estáticos}
+Configuração de rede pode mudar rapidamente, enquanto informações de propriedade e requisitos de segurança podem mudar em outro ritmo. O catálogo do projeto define limites de idade diferentes para evidências dinâmicas e estáticas. Esses limites são regras locais da implementação, não valores universais impostos pela FIRST.
+
+É preciso controlar relógios e origem temporal. Um dado importado hoje pode ter sido observado há semanas. A data de importação não deve substituir a data de coleta. Quando a fonte não contém um instante confiável, o consumidor deve sinalizar incerteza.
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Problema & Consequência na avaliação\\\midrule
+Inventário antigo & Ativos ou versões podem ter mudado.\\
+Identificador duplicado & Evidência pode ser atribuída a outro ativo.\\
+Conflito de fontes & A hipótese deve permanecer em revisão.\\
+Relação sem semântica & A aresta não fundamenta alcance.\\
+Fonte sem data & Não é possível provar atualidade.\\\bottomrule
+\end{tabularx}
+\section{Caso didático: controle planejado}
+Uma equipe registra uma mudança de segmentação como aprovada para a próxima semana. A existência do chamado não demonstra que o controle está ativo. O sistema pode guardar o estado planejado e calcular cenários hipotéticos em uma área de simulação, sem promovê-los ao estado observado. Após a implantação, devem ser reunidos registros de verificação e vinculados ao ativo.
+
+Este tratamento reduz a possibilidade de transformar uma intenção administrativa em conclusão técnica. A separação entre estado planejado e aplicado é especialmente importante em relatórios que geram indicadores para a direção.
+\source{\path{core/environmental_rule_catalog.py}; \path{docs/ENVIRONMENTAL_RULE_CATALOG_V1.md}}
+
+\chapter{Contratos de dados e validação estrutural}
+\section{Do registro aberto ao contrato fechado}
+Um formato de dados permissivo facilita a evolução de integrações, mas pode aceitar campos que não foram considerados pelos validadores existentes. Um contrato fechado declara quais objetos, tipos e valores são admitidos. A rejeição de um campo desconhecido pode proteger uma fronteira de integração, mas também introduz incompatibilidade com produtores antigos.
+
+O módulo de validação R6 mantém versões distintas de contrato. O v1 histórico é mais aberto, enquanto o v2 declara especificações de objetos e categorias de erro. A avaliação de compatibilidade deve testar tanto a preservação de registros legítimos quanto a recusa de alterações incompatíveis.
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Aspecto & Pergunta de teste\\\midrule
+Tipo & O valor possui o tipo exigido?\\
+Domínio & O token pertence à enumeração permitida?\\
+Presença & Campos necessários estão presentes?\\
+Objeto & Subobjetos não autorizados são rejeitados?\\
+Versão & O produtor e o consumidor acordam sobre o contrato?\\\bottomrule
+\end{tabularx}
+\section{Compatibilidade não é ausência de erro}
+No T2R, o manifesto registra 30 de 30 registros históricos inválidos sob v2: 12 por tipo e 18 por enumeração. Esse resultado revela incompatibilidade entre versões, não que os 30 registros antigos fossem necessariamente inválidos sob seu contrato original. Uma migração precisa produzir registros canônicos com procedência, sem reescrever os dados históricos como se sempre tivessem seguido a versão nova.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=6cm,ybar,bar width=24pt,ymin=0,ymax=22,ylabel={Registros},symbolic x coords={Tipo,Enumeração},xtick=data,nodes near coords,axis lines*=left,ymajorgrids,grid style={gray!20}]
+\addplot[fill=petrol,draw=none] coordinates {(Tipo,12) (Enumeração,18)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\source{manifesto R6-A1, T2R, 30 registros históricos}
+\section{Procedimento de migração}
+Uma migração controlada deve identificar o contrato de origem, aplicar transformação versionada e documentar cada alteração. Um valor ausente não pode ser preenchido como observação real sem evidência. Quando a transformação não tem base suficiente, o registro deve ser encaminhado para revisão ou permanecer incompatível.
+
+Os testes de migração devem verificar original preservado, saída validada e possibilidade de associar ambos os registros. A contagem de erros antes e depois é útil, mas não substitui uma avaliação semântica da transformação.
+\source{\path{core/r6_schema_v2_validator.py}; \path{validation/article/r6_schema_v2_specification.md}}
+
+\chapter{Governança, estados e autorização}
+\section{Separar cálculo nominal e decisão}
+A camada de governança deve permitir que uma organização tome uma decisão contextual sem apagar a avaliação nominal. O registro de override representa uma mudança na disposição operacional, associada a autorização e justificativa. Não é licença para alterar a especificação CVSS nem para criar observações não coletadas.
+
+O módulo R6 de governança define estados, papéis e transições permitidas. Para uma integração concreta, é necessário consultar o código e sua especificação em vez de deduzir os estados reais a partir de uma ilustração.
+\begin{center}
+\begin{tikzpicture}[node distance=4mm,every node/.style={font=\small\sffamily,align=center},box/.style={draw=petrol,rounded corners=3pt,fill=petrol!8,text width=8.7cm,minimum height=9mm},>=Stealth]
+\node[box] (a) {Resultado nominal imutável};
+\node[box,below=of a] (b) {Solicitação de exceção com evidência};
+\node[box,below=of b] (c) {Avaliação de política e autorização};
+\node[box,below=of c,fill=tealbook!12] (d) {Decisão registrada em trilha separada};
+\draw[->,thick,petrol] (a)--(b);
+\draw[->,thick,petrol] (b)--(c);
+\draw[->,thick,petrol] (c)--(d);
+\end{tikzpicture}
+\end{center}
+\textit{Fluxo conceitual, não máquina de estados normativa.}
+\section{Invariantes e testes históricos}
+O manifesto R6-A1 registra a preservação da fórmula nominal em T5-R, com oito fixtures aprovados. A versão T5 original registrou sete de oito, com o desvio metodológico explicitado. É necessário conservar ambos os resultados: corrigir uma condição de teste depois de observá-la não torna a primeira execução inexistente.
+
+T6 registrou quatro casos, dos quais dois puderam ser representados normativamente e dois exigiram evidência adicional. Essa divisão é útil para explicar que nem toda preferência organizacional pode ser expressa por uma modificação de métrica CVSS.
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule Ensaio & Casos & Aprovados\\\midrule
+T5 histórico & 8 & 7\\
+T5-R & 8 & 8\\\bottomrule
+\end{tabularx}
+\source{manifesto R6-A1; resumo de desvios metodológicos}
+\section{Modelo de revisão}
+Uma decisão de exceção deve ser analisada quanto à legitimidade de seu responsável, justificativa, escopo e expiração. Um relatório de auditoria precisa preservar tanto a decisão recusada quanto a aprovada. Se a exceção for temporária, a revisão posterior não deve depender da memória do analista. A organização deve definir o mecanismo de vencimento e verificar se a condição que justificou o tratamento permanece válida.
+
+\chapter{Assistência por IA sem autoridade de decisão}
+\section{Uma fronteira arquitetural}
+A arquitetura HCAL é descrita no acervo como uma camada opcional de enriquecimento. Seu propósito inclui revisão semântica e identificação de lacunas, sem atribuir à saída de um modelo autoridade para escrever diretamente o vetor de avaliação. A descrição de projeto não demonstra, por si só, disponibilidade ou segurança em produção.
+
+O plano determinístico e o plano de assistência possuem responsabilidades diferentes. Quando o provedor de modelos está indisponível, o fluxo determinístico deve continuar conforme o contrato arquitetural. A indisponibilidade pode reduzir enriquecimento, mas não deve transformar dados ausentes em dados válidos.
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small\sffamily,align=center},box/.style={draw=petrol,rounded corners=3pt,text width=4.1cm,minimum height=10mm},>=Stealth]
+\node[box,fill=petrol!8] (a) at (-2.6,1.5) {Plano determinístico};
+\node[box,fill=amberbook!12] (b) at (2.6,1.5) {Assistência opcional};
+\node[box,fill=petrol!8] (c) at (-2.6,-.3) {Validação e cálculo};
+\node[box,fill=amberbook!12] (d) at (2.6,-.3) {Sugestões não autorizadas};
+\node[box,fill=tealbook!12,text width=5.2cm] (e) at (0,-2.2) {Revisão e saída rastreável};
+\draw[->,thick,petrol] (a)--(c);
+\draw[->,thick,amberbook] (b)--(d);
+\draw[->,thick,petrol] (c)--(e);
+\draw[->,dashed,amberbook] (d)--(e);
+\end{tikzpicture}
+\end{center}
+\textit{Separação conceitual de autoridade.}
+\section{Riscos próprios de ferramentas agênticas}
+Uma ferramenta que consulta dados e propõe ações opera sobre fronteiras de confiança. Dados de terceiros devem ser tratados como informação, não como instruções capazes de substituir a política do sistema. Uma proposta de ação deve ser limitada ao escopo concedido e validada fora do modelo quando tiver consequências reais.
+
+O mesmo princípio vale para acesso a segredos, envio de dados e alterações de infraestrutura. O modelo não deve ser o único controle que decide se sua própria ação é permitida. O sistema precisa de autorização externa, limites de capacidade, registros e mecanismos para interromper operações fora do escopo.
+\section{Critérios de avaliação}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Dimensão & Evidência necessária\\\midrule
+Disponibilidade & Teste do fluxo sem provedor de modelo.\\
+Autoridade & Rejeição de escrita não autorizada.\\
+Privacidade & Escopo de dados e destino da exportação.\\
+Revisão & Rastreabilidade de sugestões e decisões.\\
+Degradação & Comportamento explícito quando serviço falha.\\\bottomrule
+\end{tabularx}
+A arquitetura de assistência opcional fornece uma hipótese de design que pode orientar testes, não uma comprovação geral de proteção. A avaliação deve distinguir modos propostos e modos implementados.
+\source{\path{docs/OPTIONAL_AI_AUGMENTATION_ARCHITECTURE.md}; \path{core/ai_assurance/validation_firewall.py}}
+
+\chapter{Desvios de protocolo e transparência}
+\section{Conhecer o resultado muda o contexto}
+Uma mudança de protocolo anterior à coleta não tem a mesma natureza que uma mudança introduzida depois de uma falha observada. A pesquisa precisa explicitar esse momento para permitir interpretação adequada. Preservar resultados originais impede que o leitor confunda uma sequência de diagnósticos com uma confirmação planejada de antemão.
+
+O acervo R6-A1 registra cinco desvios. Quatro foram classificados como posteriores a resultados e um como anterior. Essa classificação é importante para uma leitura crítica do pacote, mas não representa, isoladamente, julgamento sobre a validade de todo o estudo.
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Desvio & Motivo documentado\\\midrule
+001 & Refinamento de taxonomia após rejeições T2.\\
+002 & Controle de confundimento dos pais em T4.\\
+003 & Diagnóstico de fixture T5 e rerun T5-R.\\
+004 & Clarificação de endpoint antes de observar saída.\\
+005 & Separação de vetores calculáveis e rejeições sintáticas.\\\bottomrule
+\end{tabularx}
+\source{\path{validation/article/r6_a1_final_package/r6_a1_protocol_deviations_summary.md}}
+\section{Matriz de alegações}
+Para cada afirmação científica, é útil vincular a versão de protocolo, o resultado e a unidade de análise. Uma sentença de concordância numérica não deve ser sustentada apenas por um teste de validação de sintaxe. Uma afirmação sobre transferência para outros ambientes não pode usar, como única evidência, dados escolhidos para desenvolvimento. Uma afirmação sobre qualidade de decisão humana requer evidência de revisão ou estudo humano apropriado.
+
+O mecanismo de auditoria editorial pode registrar a associação entre frase e fonte, preservando a diferença entre informação histórica, hipótese e resultado reproduzido. Quando a fonte estiver indisponível, a afirmação não deve ser elevada a conclusão.
+\section{Atividade para revisão técnica}
+Leia um relatório de teste e identifique o denominador de cada percentual. Determine quais casos não se aplicaram, quais foram recusados pela entrada e quais foram efetivamente calculados. Registre se a referência é independente do mecanismo avaliado. Compare a versão de protocolo com a data de execução e verifique se há mudanças metodológicas posteriores ao resultado. O exercício pode ser realizado sobre uma cópia pública de resultados, sem reexecutar conjuntos congelados.
+
+\chapter{Laboratório de aplicação: casos e decisões}
+\section{Caso A: ativo sem evidência atual}
+Uma organização fictícia possui um servidor de aplicações e um registro de inventário antigo. O fornecedor publica um vetor Base, mas não há observações suficientes para afirmar que o ambiente reduz uma condição de ataque. A decisão de avaliação é preservar a origem e solicitar evidência. O atendimento operacional pode ser acelerado por uma política de precaução, sem alterar o vetor técnico.
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Item & Registro esperado\\\midrule
+Entrada & Vetor fornecido e identificador do ativo.\\
+Lacuna & Atualidade e alcance não demonstrados.\\
+Ação & Solicitar evidência e registrar incerteza.\\
+Saída & Cálculo de origem preservado; prioridade separada.\\\bottomrule
+\end{tabularx}
+\section{Caso B: controle em mudança}
+O serviço fictício recebe proteção adicional durante uma janela de manutenção. Antes de avaliar seu efeito sobre uma métrica, é necessário confirmar instalação e eficácia relevante. Uma simulação de situação futura deve ser rotulada como hipótese. Caso a mudança seja revertida, o histórico precisa permitir reconstruir as duas condições.
+
+\section{Caso C: sinais em conflito}
+Um inventário indica exposição restrita, enquanto uma observação autorizada registra comunicação por um caminho diferente do esperado. O conflito não pode ser resolvido selecionando automaticamente a fonte mais conveniente. Uma investigação deve verificar a identidade do ativo, instantes de observação, escopo e semântica da relação. A revisão pode concluir que ambos os dados descrevem momentos distintos ou sistemas diferentes.
+
+\section{Caso D: exceção organizacional}
+Um responsável solicita adiar uma correção de severidade elevada por necessidade de continuidade operacional. O registro deve conter justificativa, autoridade, prazo, medidas compensatórias, evidência e nova avaliação. O adiamento não implica que a vulnerabilidade passou a ter menor severidade. Se a organização aceitar risco residual, o aceite deve permanecer distinto do resultado normativo.
+
+\section{Roteiro de análise}
+\begin{enumerate}
+\item Defina o objeto técnico e o ambiente observado.
+\item Preserve o vetor e a fonte original.
+\item Determine quais evidências são relevantes e quais faltam.
+\item Identifique a decisão nominal e a política operacional.
+\item Documente autorização, limites e próxima revisão.
+\item Revise o registro com uma pessoa que não tomou a decisão.
+\end{enumerate}
+Todos os casos deste capítulo são exercícios hipotéticos. Não correspondem a incidentes reais, avaliações de clientes nem resultados experimentais adicionais.
