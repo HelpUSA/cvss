@@ -60,3 +60,7 @@ After deployment, validate that the production HTML and /app.js contain the laye
 ## Research prototype notes
 
 Some internal Python modules, article files, and agent prompts still refer to CVSS Environmental assessment because they document the underlying research prototype. The public dashboard contract, however, must clearly distinguish official CVSS output from contextual prioritization.
+
+## Acervo científico e documentação (12/12/2026)
+
+O texto acima preserva a descrição histórica do dashboard. O baseline main d4c84ab5450db7792b6306796b14f32fccbd7631 inclui também o wrapper CVSS v4.0 (`core/cvss40.py`, dependência `cvss`), a monografia em `book_latex/`, o artigo IEEE em `article/ieee/` e o pacote científico congelado R6-A1. Ver [mapa de auditoria do acervo](docs/auditoria-20261212/00_Auditoria_Acervo.md) e [Book 3](book-3/README.md). A atualização de documentação não certifica estado de produção ou resultados adicionais.

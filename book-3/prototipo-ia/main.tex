@@ -1,0 +1,133 @@
+\documentclass[11pt,openany]{book}
+\usepackage[paperwidth=170mm,paperheight=240mm,inner=22mm,outer=18mm,top=20mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern, microtype,booktabs,tabularx,graphicx,xcolor,tikz,pgfplots,fancyhdr}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,arrows.meta}
+\definecolor{petrol}{HTML}{123A4A}
+\definecolor{tealbook}{HTML}{087E82}
+\definecolor{amberbook}{HTML}{B96A14}
+\usepackage[colorlinks=true,linkcolor=petrol,urlcolor=tealbook]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\textcolor{petrol}{BOOK 3 / PROTÓTIPO IA}}
+\fancyfoot[LE,RO]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Fonte versionada: #1. Resultados relatados, não reexecutados.}}\par}
+\begin{document}
+\begin{titlepage}
+\pagecolor{petrol}\color{white}
+\vspace*{22mm}
+{\sffamily\large PROJETO CVSS / BOOK 3}\par
+\vspace{18mm}
+{\sffamily\bfseries\Huge Segurança cibernética\\[2mm] orientada por evidências}\par
+\vspace{8mm}
+{\Large Severidade, contexto, governança e validação}\par
+\vfill
+\begin{tikzpicture}
+\foreach \i in {0,...,6} {\draw[tealbook!60!white,opacity=.7,line width=1pt] (0,\i*.55)--(2,\i*.55)--(3.8,1.65)--(6.2,\i*.55)--(10,\i*.55);}
+\foreach \i in {0,...,6} {\fill[white] (0,\i*.55) circle(1.4pt);}
+\fill[amberbook!80!white] (3.8,1.65) circle(4pt);
+\end{tikzpicture}
+\vfill
+{\sffamily\large AMOSTRA EDITORIAL / 12 DE DEZEMBRO DE 2026}\par
+{\small Produzida com assistência de IA. Não é manuscrito autoral nem candidata ao Jabuti.}
+\end{titlepage}
+\nopagecolor
+\frontmatter
+\chapter*{Nota de uso}
+Este protótipo testa linguagem visual e apresenta exemplos de organização dos resultados já registrados no acervo. Não é uma edição publicável, não é a obra humana pretendida para o Jabuti e não deve ser copiado para ela. O título é demonstrativo.
+O baseline examinado é \texttt{d4c84ab5450db7792b6306796b14f32fccbd7631}. O Book 2 comercial não foi localizado. Resultados citados são históricos, não novos experimentos. A leitura integral do acervo e a auditoria de direitos e autoria permanecem pendentes.
+\tableofcontents
+\mainmatter
+\chapter{Severidade, exposição e decisão}
+Um escore de severidade caracteriza uma vulnerabilidade sob um conjunto declarado de métricas. Uma decisão de tratamento também exige conhecimento do ativo, exposição, capacidade de resposta e consequências organizacionais. Confundir esses níveis torna a avaliação difícil de revisar: alterações de política podem parecer alterações na vulnerabilidade, quando deveriam ser registradas separadamente.
+No projeto CVSS, o módulo \texttt{core/cvss40.py} usa o pacote \texttt{cvss} 3.6 da Red Hat e aplica validação, nomenclatura e fusão protegida de candidatos. A origem dos dados e o vetor devem permanecer identificáveis. O motor contextual não é uma redefinição da especificação FIRST.
+\section{Contrato de camadas}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm, every node/.style={font=\small\sffamily,align=center}, block/.style={draw=petrol,rounded corners=3pt,fill=petrol!7,text width=9cm,minimum height=10mm}, >=Stealth]
+\node[block] (s) {1 / Vetor e avaliação de origem};
+\node[block,below=of s] (e) {2 / Evidências locais e normalização};
+\node[block,below=of e] (c) {3 / Candidatos ambientais e de ameaça};
+\node[block,below=of c] (v) {4 / Validação e cálculo conforme especificação};
+\node[block,below=of v,fill=tealbook!12] (p) {5 / Prioridade operacional e autorização humana};
+\draw[->,thick,petrol] (s)--(e);\draw[->,thick,petrol] (e)--(c);\draw[->,thick,petrol] (c)--(v);\draw[->,thick,petrol] (v)--(p);
+\end{tikzpicture}
+\end{center}
+\source{core/cvss40.py; docs/decisions/ADR-001-official-vs-contextual-separation.md; arquitetura ilustrativa}
+\section{A decisão precisa ser explicável}
+Uma proposta pode ser rejeitada por falta de evidência, sem que isso implique a ausência de uma vulnerabilidade. O registro deve separar o resultado normativo do tratamento proposto. Uma aprovação humana deve ter responsável, fundamento e momento de decisão, preservando o resultado nominal.
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Camada & Pergunta de auditoria\\\midrule
+CVSS & Qual vetor e implementação produziram o escore?\\
+Evidência & Qual observação sustenta cada candidato?\\
+Política & Qual regra define a prioridade operacional?\\
+Governança & Quem autorizou a decisão e com qual justificativa?\\\bottomrule
+\end{tabularx}
+\chapter{Um benchmark de desenvolvimento}
+O Dataset B reúne 30 cenários de desenvolvimento, 12 associados a CVEs reais e 18 sintéticos. Não é um estudo confirmatório independente. A distribuição ajuda a visualizar os dados disponíveis, mas não mede a qualidade de uma intervenção nem a efetividade de uma política.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=6cm,ybar,bar width=25pt,ymin=0,ymax=22,ylabel={Cenários},symbolic x coords={CVE,Sintético},xtick=data,nodes near coords,axis lines*=left,ymajorgrids,grid style={gray!20},tick label style={font=\small}]
+\addplot[fill=tealbook,draw=none] coordinates {(CVE,12) (Sintético,18)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\source{generated/dataset_b_summary.json}
+\section{Prioridade não é severidade}
+A distribuição de disposições operacionais P0 a P4 é uma classificação da política, não uma escala CVSS. O nível P4 representa recomendação de adiamento, não aceite automático de risco.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=6cm,ybar,bar width=15pt,ymin=0,ymax=11,ylabel={Cenários},symbolic x coords={P0,P1,P2,P3,P4},xtick=data,nodes near coords,axis lines*=left,ymajorgrids,grid style={gray!20}]
+\addplot[fill=petrol,draw=none] coordinates {(P0,9) (P1,9) (P2,5) (P3,3) (P4,4)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\source{generated/dataset_b_summary.json}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule Nível & n & \%\\\midrule
+P0 imediato & 9 & 30,0\\
+P1 acelerado & 9 & 30,0\\
+P2 agendado & 5 & 16,7\\
+P3 monitoramento & 3 & 10,0\\
+P4 adiamento recomendado & 4 & 13,3\\\midrule
+Total & 30 & 100,0\\\bottomrule
+\end{tabularx}
+\chapter{R6-A1: leitura crítica dos resultados}
+O manifesto R6-A1 documenta campanhas diferentes, cada uma com unidade de análise e denominador próprios. A interpretação deve manter a linhagem do teste e não fundir resultados heterogêneos em uma única taxa de eficácia.
+\section{Transferência externa T7}
+O corpus elegível relatado é de 938 advisories. Em 339 casos houve cálculo nominal; 599 tiveram rejeição por ausência de evidência obrigatória. O verificador independente aprovou 938 rastros. Validação de rastros não significa correção universal de recomendações nem generalização para todos os ambientes.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=5cm,xbar stacked,bar width=24pt,xmin=0,xmax=100,ytick={1},yticklabels={T7},xlabel={Percentual dos 938 registros},legend style={at={(.5,-.35)},anchor=north,legend columns=1,font=\small},axis lines*=left]
+\addplot[fill=tealbook,draw=none] coordinates {(36.1407,1)};
+\addplot[fill=amberbook,draw=none] coordinates {(63.8593,1)};
+\legend{Calculáveis (339),Rejeitados por falta de evidência (599)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\source{validation/article/r6\_a1\_final\_package/r6\_a1\_evidence\_manifest.md}
+\section{Teste diferencial e governança}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule Endpoint & Resultado relatado\\\midrule
+R2, avaliações numéricas & 461.444\\
+Igualdade com comparador & 454.047\\
+Diferenças de 0,1 & 7.397\\
+Rejeições sintáticas concordantes & 25.028\\
+T3, mutações rejeitadas & 120/120\\
+T4R, rejeições atribuíveis & 75/90\\
+T5-R, fixtures de governança & 8/8\\\bottomrule
+\end{tabularx}
+\source{manifesto R6-A1}
+As diferenças de 0,1 foram relatadas no manifesto como alinhadas à referência FIRST. O comparador independente não é a autoridade normativa. As diferentes campanhas não devem ser somadas para criar uma taxa geral.
+\section{Limites de publicação}
+Não há adjudicação humana concluída no estado declarado pelo pacote R6-A1; os datasets confirmatórios C1 e C2 estão selados. A transferência T7 não elimina essas restrições. Não se reexecutaram campanhas congeladas nesta revisão.
+\backmatter
+\chapter*{Próximos marcos}
+Auditar o Book 2 comercial, resolver licenças e proveniência, obter orientação CBL, definir a contribuição humana original e revisar cada alegação com fontes primárias. O plano de 324 páginas é orçamento editorial, não conteúdo pronto.
+\end{document}

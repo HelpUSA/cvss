@@ -34,3 +34,9 @@ Discussão de 12/12/2026: prêmio tradicional para literatura infantil; Acadêmi
 
 ## Vault e versão PDF
 Abra `book-3/docs/` como vault independente no Obsidian. A versão administrativa em LaTeX está em [tex](../tex/README.md), fora do vault. O diretório anterior `docs/book-03/` foi migrado; consultar o histórico Git. O PDF não é manuscrito autoral.
+
+## Inventário do acervo e planejamento editorial
+- [[10_Arquitetura_Editorial|Arquitetura editorial (324 páginas projetadas)]]
+- [[11_Matriz_Evidencias|Matriz de evidências]]
+- [Auditoria do acervo CVSS](../../docs/auditoria-20261212/00_Auditoria_Acervo.md)
+- [Amostra editorial assistida por IA, separada](../prototipo-ia/README.md)
