@@ -20,3 +20,11 @@ CVSS, sinais complementares, topologia, contratos, governança, assistência por
 
 ## Pendências agrupadas
 Book 2 comercial; auditoria integral de documentos; prova de inutilidade antes de exclusões; CBL, autoria, direitos, MEI, ISBN e revisão humana. Sem aprovação intermediária para tarefas não destrutivas. Ver [[03_Autoria_Proveniencia]], [[12_Resultados_Limites_R02]].
+
+## Validação da versão parcial R03
+- 49 páginas reais; 19 capítulos técnicos + glossário (20 capítulos numerados).
+- 13 novos capítulos numerados em relação à R02.
+- Compilação local com latexmk/pdfLaTeX concluída, sem overfull boxes ou referências indefinidas identificadas no log final.
+- Inspeção visual de miniaturas de todas as páginas. Algumas páginas de transição têm baixa ocupação e precisam de refinamento.
+- Fonte estatística histórica, limites de inferência, distribuição do Dataset B, comparação diferencial, glossário e referências iniciais adicionados.
+- Meta de aproximadamente 80 páginas ainda não atingida; 49 páginas constituem entrega parcial. Não há garantia de elegibilidade científica/editorial ao Jabuti.

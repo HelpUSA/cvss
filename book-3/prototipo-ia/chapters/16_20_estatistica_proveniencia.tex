@@ -20,7 +20,7 @@ A proporção de avaliações corretas é 96/116, aproximadamente 82,8 por cento
 Razão de chances não equivale à razão entre probabilidades. A comparação também não demonstra, isoladamente, que a complexidade de rede causou a diferença observada.
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[width=\linewidth,height=6.5cm,ybar,bar width=24pt,ymin=0,ymax=100,ylabel={Avaliações corretas (\%)},symbolic x coords={Plano,Segmentado},xtick=data,nodes near coords,axis lines*=left,ymajorgrids,grid style={gray!20}]
+\begin{axis}[width=.95\linewidth,height=6.5cm,ybar,bar width=24pt,ymin=0,ymax=100,ylabel={Avaliações corretas (\%)},symbolic x coords={Plano,Segmentado},xtick=data,nodes near coords,axis lines*=left,ymajorgrids,grid style={gray!20}]
 \addplot[fill=tealbook,draw=none] coordinates {(Plano,82.76) (Segmentado,58.62)};
 \end{axis}
 \end{tikzpicture}
@@ -55,7 +55,7 @@ Total & 30 & 30\\\bottomrule
 \source{\path{generated/dataset_b_summary.json}}
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[width=\linewidth,height=7cm,ybar,bar width=9pt,ymin=0,ymax=17,ylabel={Cenários},symbolic x coords={Crítica,Alta,Média,Baixa},xtick=data,axis lines*=left,ymajorgrids,grid style={gray!20},legend style={at={(.5,-.22)},anchor=north,legend columns=1,font=\small}]
+\begin{axis}[width=.95\linewidth,height=7cm,ybar,bar width=9pt,ymin=0,ymax=17,ylabel={Cenários},symbolic x coords={Crítica,Alta,Média,Baixa},xtick=data,axis lines*=left,ymajorgrids,grid style={gray!20},legend style={at={(.5,-.22)},anchor=north,legend columns=1,font=\small}]
 \addplot[fill=petrol,draw=none] coordinates {(Crítica,4) (Alta,8) (Média,14) (Baixa,4)};
 \addplot[fill=tealbook,draw=none] coordinates {(Crítica,6) (Alta,9) (Média,7) (Baixa,8)};
 \legend{Base de origem,Vetor completo}
