@@ -1,0 +1,155 @@
+\chapter{Estatística e o estudo humano histórico}
+\section{Unidade de análise}
+O estudo de 2017 sobre a dificuldade de avaliar métricas ambientais, citado na monografia CVSS, é uma fonte de contexto histórico. O apêndice estatístico registra 348 avaliações de 29 participantes. Isso significa que o número de avaliações não corresponde ao número de pessoas. A dependência de avaliações realizadas por um mesmo participante merece atenção em qualquer inferência.
+
+A tabela preservada no projeto distingue arquitetura plana e segmentada. Os rótulos correto e incorreto dependem da referência adotada no estudo original. A interpretação deve retornar ao artigo e ao seu protocolo, e não apenas ao resultado de um script posterior.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule Ambiente & Corretas & Incorretas & Total\\\midrule
+Plano & 96 & 20 & 116\\
+Segmentado & 136 & 96 & 232\\\midrule
+Total & 232 & 116 & 348\\\bottomrule
+\end{tabularx}
+\par\medskip
+\source{\path{generated/historical_fisher.json}; apêndice estatístico da monografia}
+\section{Proporções e razão de chances}
+A proporção de avaliações corretas é 96/116, aproximadamente 82,8 por cento, para a arquitetura plana e 136/232, aproximadamente 58,6 por cento, para a segmentada. A diferença descritiva é de cerca de 24,1 pontos percentuais. A razão de chances amostral (odds ratio) usa os produtos cruzados da tabela:
+\[
+\mathrm{OR}=\frac{96\times96}{20\times136}\approx3{,}388.
+\]
+Razão de chances não equivale à razão entre probabilidades. A comparação também não demonstra, isoladamente, que a complexidade de rede causou a diferença observada.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=6.5cm,ybar,bar width=24pt,ymin=0,ymax=100,ylabel={Avaliações corretas (\%)},symbolic x coords={Plano,Segmentado},xtick=data,nodes near coords,axis lines*=left,ymajorgrids,grid style={gray!20}]
+\addplot[fill=tealbook,draw=none] coordinates {(Plano,82.76) (Segmentado,58.62)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textit{Percentuais calculados a partir da tabela histórica; não são novo estudo.}
+\section{Teste exato e incerteza}
+O arquivo histórico apresenta valor p bicaudal de Fisher de aproximadamente $4{,}2235\times10^{-6}$, estimativa condicional da razão de chances de 3,377 e intervalo condicional exato de 95 por cento de 1,913 a 6,184. Esses números são registrados como resultado de cálculo anterior. Não se repetiu a análise sobre dados individuais.
+
+A probabilidade hipergeométrica de uma tabela específica, condicionada às margens, é expressa por
+\[
+P(A=a)=
+\frac{\binom{116}{a}\binom{232}{232-a}}
+{\binom{348}{232}}.
+\]
+O teste bicaudal não é simplesmente essa probabilidade para $a=96$; ele depende da regra de extremidade aplicada às tabelas possíveis. Para interpretar inferência ao nível de pessoas, é necessário considerar a repetição de avaliações. Um desenho novo poderia especificar um modelo com agrupamento por avaliador e cenário ou uma análise de permutação compatível com o protocolo, antes de observar os resultados.
+
+\chapter{Proveniência de avaliações e semântica de escores}
+\section{Uma linha, várias origens}
+Um registro de vulnerabilidade pode conter uma avaliação publicada por uma entidade, uma avaliação indexada por outra fonte e uma recomputação executada localmente. Esses três papéis não são intercambiáveis. A identificação do provedor, a nomenclatura do vetor, a data de recuperação e o método de cálculo são campos essenciais para evitar comparações indevidas.
+
+O Dataset B revisado distingue os valores Base relatados pelo provedor dos valores obtidos pelo cálculo do vetor completo. O primeiro pode referir-se a um escore Base; o segundo pode incluir a métrica de ameaça. Quando a semântica difere, a divergência numérica não demonstra automaticamente erro do calculador.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule Categoria & Base de origem & Vetor completo\\\midrule
+Crítica & 4 & 6\\
+Alta & 8 & 9\\
+Média & 14 & 7\\
+Baixa & 4 & 8\\\midrule
+Total & 30 & 30\\\bottomrule
+\end{tabularx}
+\par\medskip
+\source{\path{generated/dataset_b_summary.json}}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=7cm,ybar,bar width=9pt,ymin=0,ymax=17,ylabel={Cenários},symbolic x coords={Crítica,Alta,Média,Baixa},xtick=data,axis lines*=left,ymajorgrids,grid style={gray!20},legend style={at={(.5,-.22)},anchor=north,legend columns=1,font=\small}]
+\addplot[fill=petrol,draw=none] coordinates {(Crítica,4) (Alta,8) (Média,14) (Baixa,4)};
+\addplot[fill=tealbook,draw=none] coordinates {(Crítica,6) (Alta,9) (Média,7) (Baixa,8)};
+\legend{Base de origem,Vetor completo}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textit{Distribuições marginais de desenvolvimento. Não permitem inferir as transições individuais.}
+\section{Uma diferença observável}
+O CSV normalizado contém, para SCN-NVD-002, Base relatado de 9,3 e escore recomputado do vetor completo de 8,9, com nomenclatura CVSS-BT. O caso exemplifica a importância de preservar semântica e origem. O contexto ambiental anexado ao cenário é curado; não representa evidência de uma rede de cliente real. O valor publicado pelo provedor também não deve ser atribuído ao agregador sem verificar o campo de origem.
+\source{\path{data/dataset_b/source_assessments_normalized.csv}, SCN-NVD-002}
+\section{Checklist de qualidade de dados}
+\begin{enumerate}
+\item Verifique o identificador da vulnerabilidade e a fonte específica da avaliação.
+\item Registre a versão do padrão, o vetor completo e a nomenclatura.
+\item Preserve o escore de origem e a saída calculada em campos separados.
+\item Classifique o contexto como observado, curado ou sintético.
+\item Registre data de coleta e versão da transformação.
+\item Não converta valores de uma política operacional em severidade oficial.
+\end{enumerate}
+
+\chapter{Comparação de implementações e transferência}
+\section{Dois endpoints, dois denominadores}
+O ensaio diferencial R2 registra 461.444 avaliações numéricas e, separadamente, 25.028 rejeições sintáticas. O manifesto indica 454.047 coincidências numéricas exatas e 7.397 diferenças de magnitude 0,1 em relação ao comparador secundário. A análise relatada atribui essas diferenças a resultados que coincidiam com a referência FIRST. A presente revisão não recalculou os vetores nem verificou cada divergência individual.
+
+A concordância exata com o comparador é aproximadamente 98,397 por cento. Esse percentual não pode ser descrito como acurácia absoluta do cálculo, pois a autoridade normativa e a implementação comparada são entidades diferentes. A concordância de rejeições sintáticas, por sua vez, trata de validade de entradas e não de exatidão de escores.
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule Endpoint & Registros\\\midrule
+Numéricos comparados & 461.444\\
+Coincidências exatas & 454.047\\
+Diferenças de 0,1 & 7.397\\
+Rejeições sintáticas concordantes & 25.028\\\bottomrule
+\end{tabularx}
+\par\medskip
+\source{manifesto R6-A1, Differential R2}
+\section{Amostragem externa e independência}
+O protocolo T7 definiu como fonte primária o GitHub Advisory Database, com janela de setembro de 2026. A fonte secundária era destinada a verificações posteriores, sem autoridade de inclusão. Essa separação reduz a possibilidade de selecionar casos a partir dos resultados desejados. Não significa que registros publicados em bases diferentes sejam estatisticamente independentes: fontes públicas podem compartilhar informações ou identificadores.
+
+A janela temporal, os critérios de elegibilidade e os procedimentos de congelamento devem ser registrados antes do acesso ao corpus. A avaliação final reporta 938 advisories elegíveis. Em 339 houve cálculo nominal e em 599 houve rejeição por ausência de evidência obrigatória. Uma rejeição pode ser uma resposta correta do contrato; sem referência apropriada não há como inferir a qualidade de decisão de remediação para cada caso.
+\source{\path{validation/article/r6_a1_heldout_corpus_protocol.md}; manifesto R6-A1}
+\section{Atribuição de validade}
+A apresentação de resultados deve indicar qual componente foi avaliado e qual referência foi usada. Se o contrato exige uma propriedade estrutural, uma verificação independente dessa propriedade é evidência de conformidade estrutural. Para avaliar se a decisão é adequada ao ambiente, seriam necessários dados ambientais e uma referência operacional válida. A fronteira entre os dois tipos de evidência não deve desaparecer em uma tabela de desempenho.
+
+\chapter{Roteiro de reprodução e auditoria editorial}
+\section{Linhagem de artefatos}
+A reprodução começa pela identificação da versão do artefato, não por executar o primeiro script encontrado em um diretório. O pacote R6-A1 registra commits para os protocolos, resultados, comparações e consolidação. Os registros históricos são necessários porque uma alteração de código pode modificar tanto a saída quanto o significado da saída.
+
+Um manifesto de evidências precisa reunir caminhos, identificadores, versões e hashes. O hash permite comparar bytes, mas não garante exatidão científica, licença ou autoria humana. O controle de integridade é uma condição necessária para certas auditorias, não uma certificação completa.
+\begin{center}
+\begin{tikzpicture}[node distance=4mm,every node/.style={font=\small\sffamily,align=center},b/.style={draw=petrol,rounded corners,fill=petrol!8,text width=8cm,minimum height=8mm},>=Stealth]
+\node[b] (a) {Protocolo e pergunta de pesquisa};
+\node[b,below=of a] (b) {Entradas e versão de código};
+\node[b,below=of b] (c) {Execução autorizada e resultados};
+\node[b,below=of c] (d) {Manifesto, hashes e limites};
+\node[b,below=of d,fill=tealbook!12] (e) {Alegações e revisão independente};
+\foreach \x/\y in {a/b,b/c,c/d,d/e}{\draw[->,thick,petrol] (\x)--(\y);}
+\end{tikzpicture}
+\end{center}
+\section{Reexecução técnica versus alteração do método}
+O projeto possui uma política de reexecução técnica que exige preservação de código e entradas em caso de falhas de infraestrutura. Alterar regras após observar resultados constitui situação metodologicamente diferente. Os conjuntos congelados não devem ser reexecutados como atividade de rotina, nem usados para ajuste de parâmetros.
+
+Para uma investigação nova, o protocolo precisa determinar a unidade de análise, o critério de sucesso, o procedimento de seleção, as comparações e os limites de conclusão. A execução de testes automatizados de código não equivale à realização de um estudo confirmatório.
+\section{Exercício de revisão de evidências}
+Selecione um resultado público do pacote R6-A1. Identifique a data, o conjunto, o endpoint e o manifesto correspondente. Compare a frase que pretende incluir em um relatório com a fonte. Caso a frase amplie a população ou a eficácia alegada, reduza-a ao alcance demonstrado. Registre as dúvidas sem alterar os resultados congelados.
+
+\source{\path{BENCHMARK_RERUN_POLICY.md}; guia de reprodutibilidade R6-A1}
+
+\chapter{Glossário de referência}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Termo & Sentido neste protótipo\\\midrule
+Abstenção & Ausência explícita de decisão ou candidato quando falta requisito.\\
+Advisory & Registro publicado de informações sobre vulnerabilidade.\\
+Baseline & Versão fixada para comparação ou reprodução.\\
+CVE & Identificador de vulnerabilidade no sistema CVE.\\
+CVSS & Sistema de caracterização de severidade de vulnerabilidades.\\
+EPSS & Estimativa probabilística de exploração futura observada.\\
+Fixture & Entrada controlada utilizada em teste.\\
+Held-out & Conjunto separado do desenvolvimento para avaliação.\\
+HITL & Participação humana em decisão ou revisão.\\
+Manifesto & Registro de artefatos, versões e integridade.\\
+Mutação & Alteração controlada de uma entrada para teste.\\
+Override & Exceção de política com autorização registrada.\\
+Proveniência & Origem e histórico de transformação de um dado.\\
+Rastreabilidade & Capacidade de vincular resultado a seus antecedentes.\\
+Severidade & Caracterização técnica, distinta de prioridade de tratamento.\\
+\bottomrule
+\end{tabularx}
+\section{Fontes normativas e bibliografia inicial}
+A relação abaixo é uma bibliografia de trabalho, não um levantamento exaustivo. As fontes devem passar por verificação bibliográfica e de direitos antes de qualquer edição pública do livro.
+\begin{itemize}
+\item FIRST. \href{https://www.first.org/cvss/v4.0/specification-document}{CVSS 4.0 Specification Document}.
+\item FIRST. \href{https://www.first.org/cvss/v4.0/implementation-guide}{CVSS 4.0 Consumer Implementation Guide}.
+\item FIRST. \href{https://www.first.org/epss/}{Exploit Prediction Scoring System}.
+\item NIST. \href{https://doi.org/10.6028/NIST.SP.800-40r4}{SP 800-40 Rev. 4: Guide to Enterprise Patch Management Planning}.
+\item Estudo histórico de 2017 sobre a dificuldade de avaliar métricas ambientais CVSS, DOI \href{https://doi.org/10.1007/978-3-319-70004-5_2}{10.1007/978-3-319-70004-5\_2}; referência recuperada da bibliografia da monografia, pendente de confronto com a publicação original.
+\item Projeto CVSS. \path{book_latex/references.bib}; \path{article/ieee/references.bib}; pacote público R6-A1. Baseline indicado na nota de uso.
+\end{itemize}
